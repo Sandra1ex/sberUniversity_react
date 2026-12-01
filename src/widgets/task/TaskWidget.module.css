@@ -1,0 +1,8 @@
+.widget {
+  box-sizing: border-box;
+  max-width: 462px;
+  padding: 20px;
+  border: 1px solid #e4e7ec;
+  border-radius: 16px;
+  background-color: #f9fafb;
+}
