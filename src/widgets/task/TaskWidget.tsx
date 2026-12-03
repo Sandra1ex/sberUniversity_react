@@ -1,8 +1,7 @@
-import TasksList from "features/tasksList/ui/TasksList"
-import useTasks from "features/tasksList/model/useTasks"
+import { TasksList, useTasks } from "features/tasksList"
 import styles from "./TaskWidget.module.css"
 
-const TaskWidget = () => {
+export const TaskWidget = () => {
   const { tasks, filter, setFilter, removeTask } = useTasks()
 
   return (
@@ -11,5 +10,3 @@ const TaskWidget = () => {
     </div>
   )
 }
-
-export default TaskWidget

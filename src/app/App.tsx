@@ -1,12 +1,10 @@
-import TaskPage from "pages/tasks/ui/TaskPage"
+import { TaskPage } from "pages/tasks"
 import "./App.css"
 
-const App = () => {
+export const App = () => {
   return (
     <main>
       <TaskPage />
     </main>
   )
 }
-
-export default App

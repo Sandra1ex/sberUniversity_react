@@ -1,6 +1,6 @@
-import TaskWidget from "widgets/task/TaskWidget"
+import { TaskWidget } from "widgets/task"
 
-const TaskPage = () => {
+export const TaskPage = () => {
   return (
     <div>
       <h1>Мои задачи</h1>
@@ -8,5 +8,3 @@ const TaskPage = () => {
     </div>
   )
 }
-
-export default TaskPage
