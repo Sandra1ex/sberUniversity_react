@@ -1,4 +1,4 @@
-import type { Task } from "entities/task/model/types"
+import type { Task } from "entities/task"
 
 export const mockTasks: Task[] = [
   { id: "1", title: "Задача 1", completed: false },

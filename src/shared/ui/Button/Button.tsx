@@ -7,7 +7,7 @@ interface ButtonProps {
   onClick: () => void
 }
 
-const Button = ({ text, variant, isActive, onClick }: ButtonProps) => {
+export const Button = ({ text, variant, isActive, onClick }: ButtonProps) => {
   const activeClassName = isActive ? styles.active : ""
   const buttonClassName = `${styles.button} ${styles[variant]} ${activeClassName}`
 
@@ -17,5 +17,3 @@ const Button = ({ text, variant, isActive, onClick }: ButtonProps) => {
     </button>
   )
 }
-
-export default Button
