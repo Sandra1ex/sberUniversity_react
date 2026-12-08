@@ -1,4 +1,5 @@
-import Button from "shared/ui/Button/Button"
+import { memo } from "react"
+import { Button } from "shared/ui/Button"
 import type { Task } from "../model/types"
 import { STATUS_TEXT } from "../model/consts"
 import styles from "./TaskCard.module.css"
@@ -8,7 +9,7 @@ interface TaskCardProps {
   removeTask: (id: string) => void
 }
 
-const TaskCard = ({ task, removeTask }: TaskCardProps) => {
+const TaskCardComponent = ({ task, removeTask }: TaskCardProps) => {
   const cardClassName = task.completed ? `${styles.card} ${styles.completed}` : styles.card
   const statusText = task.completed ? STATUS_TEXT.COMPLETED : STATUS_TEXT.NOT_COMPLETED
 
@@ -25,4 +26,4 @@ const TaskCard = ({ task, removeTask }: TaskCardProps) => {
   )
 }
 
-export default TaskCard
+export const TaskCard = memo(TaskCardComponent)

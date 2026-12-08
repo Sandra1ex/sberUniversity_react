@@ -1,4 +1,4 @@
-import type { Task } from "entities/task/model/types"
+import type { Task } from "entities/task"
 import type { FILTERS } from "./consts"
 
 export type Filter = (typeof FILTERS)[keyof typeof FILTERS]

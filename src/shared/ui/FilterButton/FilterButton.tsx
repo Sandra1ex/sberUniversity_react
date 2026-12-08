@@ -1,4 +1,4 @@
-import Button from "../Button/Button"
+import { Button } from "../Button"
 
 interface FilterButtonProps<T extends string> {
   value: T
@@ -7,7 +7,7 @@ interface FilterButtonProps<T extends string> {
   onChange: (value: T) => void
 }
 
-const FilterButton = <T extends string>({
+export const FilterButton = <T extends string>({
   value,
   label,
   isActive,
@@ -19,5 +19,3 @@ const FilterButton = <T extends string>({
 
   return <Button text={label} variant="default" isActive={isActive} onClick={handleChange} />
 }
-
-export default FilterButton

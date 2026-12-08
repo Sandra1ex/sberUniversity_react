@@ -1,12 +1,12 @@
-import TaskCard from "entities/task/ui/TaskCard"
-import FilterButton from "shared/ui/FilterButton/FilterButton"
+import { TaskCard } from "entities/task"
+import { FilterButton } from "shared/ui/FilterButton"
 import type { UseTasksResult } from "../model/types"
 import { EMPTY_TEXT, FILTER_OPTIONS } from "../model/consts"
 import styles from "./TasksList.module.css"
 
 type TasksListProps = UseTasksResult
 
-const TasksList = ({ tasks, filter, setFilter, removeTask }: TasksListProps) => {
+export const TasksList = ({ tasks, filter, setFilter, removeTask }: TasksListProps) => {
   return (
     <div className={styles.list}>
       <div className={styles.filters}>
@@ -29,5 +29,3 @@ const TasksList = ({ tasks, filter, setFilter, removeTask }: TasksListProps) => 
     </div>
   )
 }
-
-export default TasksList
