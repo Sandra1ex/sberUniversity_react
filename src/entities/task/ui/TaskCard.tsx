@@ -6,7 +6,7 @@ import styles from "./TaskCard.module.css"
 
 interface TaskCardProps {
   task: Task
-  removeTask: (id: string) => void
+  removeTask: (id: number) => void
 }
 
 const TaskCardComponent = ({ task, removeTask }: TaskCardProps) => {
@@ -20,8 +20,10 @@ const TaskCardComponent = ({ task, removeTask }: TaskCardProps) => {
   return (
     <div className={cardClassName}>
       <h2 className={styles.title}>{task.title}</h2>
-      <p className={styles.status}>{statusText}</p>
-      <Button text="Удалить" variant="error" onClick={handleRemoveTask} />
+      <div className={styles.footer}>
+        <p className={styles.status}>{statusText}</p>
+        <Button text="Удалить" variant="error" onClick={handleRemoveTask} />
+      </div>
     </div>
   )
 }

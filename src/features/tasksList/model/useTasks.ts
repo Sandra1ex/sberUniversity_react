@@ -1,11 +1,21 @@
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { useGetTasksQuery } from "entities/task"
 import type { Task } from "entities/task"
 import type { Filter, UseTasksResult } from "./types"
-import { mockTasks, FILTERS } from "./consts"
+import { FILTERS } from "./consts"
 
-export const useTasks = (initial: Task[] = mockTasks): UseTasksResult => {
-  const [allTasks, setAllTasks] = useState<Task[]>(initial)
+export const useTasks = (): UseTasksResult => {
+  const { data, isError, isLoading } = useGetTasksQuery()
+  const [allTasks, setAllTasks] = useState<Task[]>([])
   const [filter, setFilter] = useState<Filter>(FILTERS.ALL)
+  const [isInitialized, setIsInitialized] = useState(false)
+
+  useEffect(() => {
+    if (data && !isInitialized) {
+      setAllTasks(data)
+      setIsInitialized(true)
+    }
+  }, [data, isInitialized])
 
   const filteredTasks = useMemo(() => {
     if (filter === FILTERS.ALL) {
@@ -17,7 +27,7 @@ export const useTasks = (initial: Task[] = mockTasks): UseTasksResult => {
     }
   }, [filter, allTasks])
 
-  const removeTask = useCallback((id: string) => {
+  const removeTask = useCallback((id: number) => {
     setAllTasks((prevTasks) => prevTasks.filter((task) => task.id !== id))
   }, [])
 
@@ -26,5 +36,7 @@ export const useTasks = (initial: Task[] = mockTasks): UseTasksResult => {
     filter,
     setFilter,
     removeTask,
+    isError,
+    isLoading: isLoading || (!isError && !isInitialized),
   }
 }

@@ -7,5 +7,7 @@ export interface UseTasksResult {
   tasks: Task[]
   filter: Filter
   setFilter: (filter: Filter) => void
-  removeTask: (id: string) => void
+  removeTask: (id: number) => void
+  isError: boolean
+  isLoading: boolean
 }
