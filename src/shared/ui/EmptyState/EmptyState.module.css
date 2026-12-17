@@ -1,0 +1,19 @@
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  padding: 16px 0;
+  color: #667085;
+  text-align: center;
+}
+
+.image {
+  width: 120px;
+  height: auto;
+}
+
+.title {
+  margin: 0;
+}

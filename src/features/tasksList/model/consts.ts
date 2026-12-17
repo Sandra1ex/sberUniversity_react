@@ -1,11 +1,3 @@
-import type { Task } from "entities/task"
-
-export const mockTasks: Task[] = [
-  { id: "1", title: "Задача 1", completed: false },
-  { id: "2", title: "Задача 2", completed: true },
-  { id: "3", title: "Задача 3", completed: false },
-]
-
 export const FILTERS = {
   ALL: "all",
   COMPLETED: "completed",
@@ -18,4 +10,14 @@ export const FILTER_OPTIONS = [
   { value: FILTERS.INCOMPLETE, label: "Невыполненные" },
 ] as const
 
-export const EMPTY_TEXT = "Задач нет"
+export const ALT_TEXT_EMPTY_STATE = {
+  ERROR: "Ротвейлер Луна плачет",
+  LOADING: "Ротвейлер Луна спит на подушке",
+  EMPTY: "Ротвейлер Луна радуется",
+}
+
+export const TITLE_EMPTY_STATE = {
+  ERROR: "Ошибка загрузки задач. Пожалуйста, попробуйте позже.",
+  LOADING: "Загрузка задач...",
+  EMPTY: "Задач нет",
+}
