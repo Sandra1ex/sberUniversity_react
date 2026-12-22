@@ -1,4 +1,8 @@
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   flex-shrink: 0;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -8,6 +12,15 @@
     background-color 0.2s,
     border-color 0.2s,
     color 0.2s;
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon svg {
+  width: 1em;
+  height: 1em;
 }
 
 .button:hover {

@@ -1,0 +1,30 @@
+.notification {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  box-sizing: border-box;
+  max-width: calc(100vw - 48px);
+  padding: 14px 20px;
+  border: 1px solid #abefc6;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #067647;
+  background-color: #ecfdf3;
+  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.12);
+  animation: appear 0.2s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification {
+    animation: none;
+  }
+}
